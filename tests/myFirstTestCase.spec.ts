@@ -1,6 +1,6 @@
 import{test, expect}from'@playwright/test';
 
-test.only('Test Class 3-Assertions', 
+test('Test Class 3-Assertions', 
   async ({ page }) => {
   //Open the website
   await page.goto('https://practicesoftwaretesting.com/');
@@ -90,3 +90,41 @@ test("Tarea para resolver - Original FIXED", async ({page})=>{
         await expect(result.nth(i)).toHaveText(/pliers/i); // Added await here
     }
 })
+
+test.only('Class 4 Locators',{
+   tag: ['@tools'] 
+},async({page})=>{
+  //Navigate to https://practicesoftwaretesting.com/
+  await page.goto('https://www.practicesoftwaretesting.com/');
+
+  //Validate the left search box and search button are visible and enabled to use.
+   await expect(page.locator('[data-test="search-query"]')).toBeVisible();
+   await expect(page.locator('[data-test="search-query"]')).toBeEnabled();
+   await expect(page.locator('[data-test="search-submit"]')).toBeVisible();
+   await expect(page.locator('[data-test="search-submit"]')).toBeEnabled();
+  
+   //Automate the steps to fill left search box with an exist category (e.g., tape) and click the search button. 
+  //Search for hammer
+  await page.locator('[data-test="search-query"]').fill('hammer');
+  //click on search button
+  await page.locator('[data-test="search-submit"]').click();
+
+  //Validate the Tool Shop logo and Banner Image are visible.
+  await expect(page.getByTitle('Practice Software Testing - Toolshop')).toBeVisible();
+  await expect(page.getByAltText('Banner')).toBeVisible();
+
+  //Validate the Searched for: header contain the category name used to filter
+  await expect(page.locator('[data-test="search-term"]')).toHaveText('hammer');
+  await expect(page.locator('[data-test="search-term"]')).toBeVisible();
+
+  //Validate the Product prices are visible
+ await page.waitForTimeout(2000);
+  const result = await page.locator('[data-test="search_completed"] a');
+  expect(await result.count()).toBeGreaterThan(1);
+  console.log('Total results:', await result.count());
+
+  for(let i=0; i< await result.count(); i++){
+        console.log(await result.nth(i).locator('[data-test="product-price"]').textContent());
+        await expect(result.nth(i).locator('[data-test="product-price"]')).toBeVisible();
+    }  
+});
