@@ -126,5 +126,17 @@ test.only('Class 4 Locators',{
   for(let i=0; i< await result.count(); i++){
         console.log(await result.nth(i).locator('[data-test="product-price"]').textContent());
         await expect(result.nth(i).locator('[data-test="product-price"]')).toBeVisible();
-    }  
+    } 
+    
+  test("Challenge Class Q&A", async ({page})=>{
+    await page.goto('https://practicesoftwaretesting.com/');
+    await page.locator('[data-test="search-query"]').fill('pliers');
+    await page.locator('[data-test="search-submit"]').click();
+    let result = page.locator('[data-test="search_completed"] a');
+    await expect(result).toHaveCount(4);
+    for(let i=0; i< await result.count(); i++){
+        expect(result.nth(i)).toHaveText(/pliers/i);
+    }
+});
+
 });
