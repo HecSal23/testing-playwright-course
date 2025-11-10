@@ -3,13 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "test:prod": "dotenv -e .env.prod -- playwright test --ui",
+    "test:v4": "dotenv -e .env.v4 -- playwright test --ui"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.55.0",
-    "@types/node": "^24.5.0"
+    "@types/node": "^24.5.0",
+    "dotenv-cli": "^11.0.0"
   }
 }
